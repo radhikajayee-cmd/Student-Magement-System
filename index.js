@@ -1,5 +1,5 @@
 const express = require('express');
-const exphbs = require('express-handlebars');
+const { engine } = require('express-handlebars');
 const methodOverride = require('method-override');
 const flash = require('connect-flash');
 const session = require('express-session');
@@ -25,9 +25,10 @@ require('./config/passport')(passport);
 
 // Connecting to MongoDB...
 const mongoose = require('mongoose');
-mongoose.connect('mongodb://localhost:27017/student-mgmt-sys', {
-    useNewUrlParser: true
-}).then(() => console.log('Connected to MongoDB Server...')).catch(err => console.error('Error occured connecting to MongoDB...', err));
+mongoose.connect('mongodb://127.0.0.1:27017/student-mgmt-sys')
+.then(() => console.log('Connected to MongoDB Server...'))
+.catch(err => console.error('Error occured connecting to MongoDB...', err));
+
 
 
 
@@ -46,7 +47,7 @@ const {
 
 // Express Handlebars Middleware.
 
-app.engine('handlebars', exphbs({
+app.engine('handlebars', engine({
     defaultLayout: 'main',
     helpers: {
         paginate: paginate,
